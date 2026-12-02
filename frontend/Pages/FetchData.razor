@@ -1,0 +1,65 @@
+@inject ProductApiService ProductApi
+@page "/fetch"
+
+<PageTitle>Products</PageTitle>
+
+<h3>Products</h3>
+@if (isLoading)
+{
+    <p>Loading...</p>
+}
+else if (errorMessage is not null)
+{
+    <p role="alert">@errorMessage</p>
+}
+else
+{
+    <ul>
+        @foreach (var product in products)
+        {
+            <li>@product.Name - @product.Price.ToString("C") (Stock: @product.Stock, Category: @product.Category?.Name)</li>
+        }
+    </ul>
+}
+
+@code {
+    private IReadOnlyList<Product> products = Array.Empty<Product>();
+    private string? errorMessage;
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            products = await ProductApi.GetProductsAsync();
+        }
+        catch (OperationCanceledException)
+        {
+            errorMessage = "The product request timed out. Please try again.";
+        }
+        catch (HttpRequestException exception) when (exception.StatusCode is not null)
+        {
+            errorMessage = $"The product API returned status code {(int)exception.StatusCode.Value}.";
+        }
+        catch (HttpRequestException)
+        {
+            errorMessage = "Unable to connect to the product API. Check that the server is running.";
+        }
+        catch (System.Text.Json.JsonException)
+        {
+            errorMessage = "The product API returned invalid JSON.";
+        }
+        catch (InvalidDataException)
+        {
+            errorMessage = "The product API returned an invalid response.";
+        }
+        catch (InvalidOperationException)
+        {
+            errorMessage = "The product API URL is not configured correctly.";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+}
