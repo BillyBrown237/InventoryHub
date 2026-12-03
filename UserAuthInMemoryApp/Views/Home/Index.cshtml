@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="home-hero">
+    <div class="home-copy">
+        <span class="hero-badge"><span class="status-dot"></span> YOUR ACCOUNT, SIMPLIFIED</span>
+        <h1>A better way to manage your account.</h1>
+        <p>Sign in to pick up where you left off, or create an account to get started.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary hero-primary" asp-controller="Account" asp-action="Register">Create account</a>
+            <a class="btn hero-secondary" asp-controller="Account" asp-action="Login">Sign in</a>
+        </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-card">
+            <span class="art-card-mark">U</span>
+            <span class="art-line art-line-long"></span>
+            <span class="art-line art-line-short"></span>
+            <span class="art-check"></span>
+        </div>
+        <span class="art-sparkle sparkle-one"></span>
+        <span class="art-sparkle sparkle-two"></span>
+    </div>
+</section>

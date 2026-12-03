@@ -1,0 +1,43 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Sign in";
+}
+
+<div class="auth-shell">
+    <section class="auth-card" aria-labelledby="login-title">
+        <div class="auth-heading">
+            <p class="auth-eyebrow">WELCOME BACK</p>
+            <h1 id="login-title">Sign in</h1>
+            <p>Enter your details to continue.</p>
+        </div>
+
+        <form asp-action="Login" method="post" class="auth-form">
+            <div asp-validation-summary="All" class="validation-summary" role="alert"></div>
+
+            <div class="form-field">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" autocomplete="email" placeholder="you@example.com" />
+                <span asp-validation-for="Email" class="field-error"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" type="password" class="form-control" autocomplete="current-password" placeholder="Your password" />
+                <span asp-validation-for="Password" class="field-error"></span>
+            </div>
+
+            <label asp-for="RememberMe" class="remember-option">
+                <input asp-for="RememberMe" class="form-check-input" />
+                <span>Remember me</span>
+            </label>
+
+            <button type="submit" class="btn btn-primary auth-submit">Sign in</button>
+        </form>
+
+        <p class="auth-switch">New here? <a asp-controller="Account" asp-action="Register">Create an account</a></p>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

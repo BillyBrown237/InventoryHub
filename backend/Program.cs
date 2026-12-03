@@ -1,6 +1,12 @@
 using backend.Hubs;
+using backend.Models;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<ApplicationDbContext>(options => 
+        options.UseInMemoryDatabase("UserAuthInMemoryApp")
+);
 
 builder.Services.AddCors();
 builder.Services.AddOutputCache();
