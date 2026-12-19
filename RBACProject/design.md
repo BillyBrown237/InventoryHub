@@ -37,6 +37,14 @@
 * **Role boundaries:** Separate platform administration from teaching and learning so a compromised student or guest account cannot escalate privileges.
 * **Least privilege:** Scoped ownership (`assigned courses`, `own submissions`) prevents cross-class tampering and protects PII.
 
+## SafeVault Input and Query Security
+
+The user API validates usernames and email addresses with request data annotations and rejects markup rather than trying to strip characters. Passwords are stored as password hashes. User lookups use Entity Framework Core LINQ, which sends user values as query parameters rather than concatenating them into SQL. Responses are JSON and do not render user values as HTML; any future HTML UI must use contextual output encoding at the rendering sink. Development uses an in-memory store; other environments require a configured SQL Server connection string.
+
+Registration always assigns the `User` role; the caller cannot choose their role. Login puts the persisted role in the signed JWT, and `/api/admin/dashboard` requires the `Admin` role. Production admin accounts must be provisioned through a trusted administrative process rather than public registration.
+
+Run `dotnet test RBACProject.Tests/RBACProject.Tests.csproj` to exercise markup validation on registration and login fields, SQL-injection login attempts, credential verification, token roles, and admin authorization. Development mode seeds the original `admin` and `user` demo accounts; use strong, unique credentials and replace the development setup before deploying.
+
 ---
 
 ## Task 2: Retail Bank

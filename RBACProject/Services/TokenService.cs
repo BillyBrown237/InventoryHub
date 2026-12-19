@@ -21,12 +21,13 @@ public class TokenService
         _expirationMinutes = int.Parse(jwtSettings["ExpirationMinutes"]!);
     }
 
-    public string GenerateToken(string username)
+    public string GenerateToken(string username, string role)
     {
         var claims = new[]
         {
             new Claim(JwtRegisteredClaimNames.Sub, username),
             new Claim(ClaimTypes.Name, username),
+            new Claim(ClaimTypes.Role, role),
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
         };
 

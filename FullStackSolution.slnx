@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="backend/backend.csproj" />
   <Project Path="frontend/frontend.csproj" />
+  <Project Path="RBACProject/RBACProject.csproj" />
   <Project Path="UserAuthInMemoryApp/UserAuthInMemoryApp.csproj" />
 </Solution>

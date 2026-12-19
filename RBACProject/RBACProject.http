@@ -11,7 +11,7 @@ Accept: application/json
 ###
 
 # @name login
-POST {{RBACProject_HostAddress}}/login
+POST {{RBACProject_HostAddress}}/api/users/login
 Content-Type: application/json
 
 {
@@ -21,7 +21,24 @@ Content-Type: application/json
 
 ###
 
-GET {{RBACProject_HostAddress}}/secure-data
+POST {{RBACProject_HostAddress}}/api/users/register
+Content-Type: application/json
+
+{
+  "username": "new.user",
+  "email": "new.user@example.com",
+  "password": "Use-a-long-unique-password"
+}
+
+###
+
+GET {{RBACProject_HostAddress}}/api/users/secure-data
+Accept: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+###
+
+GET {{RBACProject_HostAddress}}/api/admin/dashboard
 Accept: application/json
 Authorization: Bearer {{login.response.body.$.token}}
 
