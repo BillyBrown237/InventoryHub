@@ -1,0 +1,28 @@
+@RBACProject_HostAddress = http://localhost:5176
+
+GET {{RBACProject_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{RBACProject_HostAddress}}/health
+Accept: application/json
+
+###
+
+# @name login
+POST {{RBACProject_HostAddress}}/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+###
+
+GET {{RBACProject_HostAddress}}/secure-data
+Accept: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+###
